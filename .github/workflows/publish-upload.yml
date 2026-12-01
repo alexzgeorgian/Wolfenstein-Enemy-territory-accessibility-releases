@@ -45,17 +45,23 @@ jobs:
           for f in *; do
             case "$f" in VERSION|TITLE|NOTES.md) ;; *) files+=("$f") ;; esac
           done
+          # The No Quarter mode's releases (nq-...) are never the latest:
+          # the ET: Legacy mode's updater reads the latest release's
+          # eta-update.txt, which they have not.
+          latest=--latest
+          case "$version" in nq-*) latest=--latest=false ;; esac
           if gh release view "$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$version" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
             gh release edit "$version" --repo "$GITHUB_REPOSITORY" --title "$title" \
-              --notes-file NOTES.md --prerelease=false --latest
+              --notes-file NOTES.md --prerelease=false "$latest"
           else
             gh release create "$version" "${files[@]}" --repo "$GITHUB_REPOSITORY" --target main \
-              --title "$title" --notes-file NOTES.md --latest
+              --title "$title" --notes-file NOTES.md "$latest"
           fi
 
       - name: Check the game is handed this version
         working-directory: upload
+        if: ${{ !startsWith(github.ref_name, 'upload/nq-') }}
         run: |
           set -e
           # Fetched the way the game fetches it: no sign-in, through
