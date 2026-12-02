@@ -59,6 +59,38 @@ jobs:
               --title "$title" --notes-file NOTES.md "$latest"
           fi
 
+      - name: Point nq-latest at this No Quarter release
+        working-directory: upload
+        if: ${{ startsWith(github.ref_name, 'upload/nq-') && hashFiles('upload/nq-update.txt') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          # The ET: Legacy mode's updater reads nq-update.txt from the
+          # release named nq-latest to keep No Quarter's pk3 up to date:
+          # No Quarter's releases are never the latest, so it could not
+          # find them there.
+          grep -qx "version=$(cat VERSION)" nq-update.txt
+          grep -qx "sha256=$(sha256sum zzz_accessibility_nq.pk3 | cut -d' ' -f1)" nq-update.txt
+          grep -qx "size=$(wc -c < zzz_accessibility_nq.pk3 | tr -d ' ')" nq-update.txt
+          if gh release view nq-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload nq-latest nq-update.txt --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create nq-latest nq-update.txt --repo "$GITHUB_REPOSITORY" --target main --latest=false \
+              --title "No Quarter accessibility mode: which is the newest" \
+              --notes "Not a download: the accessibility mode for ET: Legacy reads nq-update.txt here to keep No Quarter's accessibility mode up to date. The No Quarter releases are below."
+          fi
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/nq-latest/nq-update.txt"
+          for attempt in 1 2 3 4 5 6; do
+            if curl -fsSL "$url" -o public-nq.txt && cmp -s public-nq.txt nq-update.txt; then
+              echo "the public page serves $(cat VERSION)'s nq-update.txt without signing in"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$url does not serve $(cat VERSION)'s nq-update.txt"
+          exit 1
+
       - name: Check the game is handed this version
         working-directory: upload
         if: ${{ !startsWith(github.ref_name, 'upload/nq-') }}
