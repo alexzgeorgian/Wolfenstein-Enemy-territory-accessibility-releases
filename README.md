@@ -129,6 +129,14 @@ Go to Options, then Accessibility. There are five pages:
 - **Key Binds**: every key the mode uses.
 - **Hosting**: playing on your own with bots, or with friends.
 
+## Playing online with a friend on a Mac
+
+To play together over the internet on two Macs, without port
+forwarding, see
+[docs/PLAYING_ONLINE_ON_A_MAC.md](docs/PLAYING_ONLINE_ON_A_MAC.md). It
+covers installing ET: Legacy, setting up ZeroTier, hosting, joining,
+and what to do when it does not connect.
+
 ## Help and feedback
 
 The mode is made with, and tested by, a blind player. If something is
