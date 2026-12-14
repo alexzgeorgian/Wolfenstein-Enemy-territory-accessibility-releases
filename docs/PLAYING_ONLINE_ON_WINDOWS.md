@@ -12,72 +12,19 @@ A Windows player and a Mac player can also play together. Each follows the guide
 
 ## Before you start
 
-You both need these on your computers before the first game.
+Both of you install ET Legacy and the accessibility mode first, as the README explains under Install on Windows, including NVDA if you use it. The full install guide, INSTALL.md, is in the Windows zip. This guide starts where those end.
 
-1. The same version of ET Legacy. The accessibility mode only works with the ET Legacy version it was built for. Its download page currently says ET Legacy 2.86.2, and each release of the mode says which version it needs.
-2. The original game files, pak0, pak1 and pak2. The ET Legacy installer can download them for you.
-3. The same release of the accessibility mode, for example 1.4.4.17. The mode checks for updates each time the game starts. When it offers a new version, it is best if you both take it.
-4. A screen reader if you want one. The mode speaks through NVDA when NVDA is running, and through the speech built into Windows when it is not.
+To play together, you need the same version of ET Legacy and the same release of the mode. The mode checks for updates each time the game starts. When it offers a new version, it is best if you both take it.
 
-You also need an internet connection on both computers, and about fifteen minutes for the one-time setup.
+Bots are optional. On Windows, the ET Legacy installer includes Omni-Bot, so the host has nothing extra to install.
 
-## Installing ET Legacy on Windows
+You also need an internet connection on both computers, and about fifteen minutes for the one-time setup below.
 
-The accessibility mode needs ET Legacy 2.86.2, the current stable release, published on 11 October 2026. Do this on both computers.
-
-1. In a web browser, go to etlegacy.com and open the Download page.
-2. Under Windows, download the installer for ET Legacy 2.86.2. The ET Legacy project says its Windows installers are signed.
-3. Run the installer and follow its steps. Let it download the original game files when it offers to.
-4. Let it install to the default place, C:\\Program Files\\ETLegacy. The rest of this guide assumes that folder.
-
-### The original game files
-
-ET Legacy needs pak0.pk3, pak1.pk3 and pak2.pk3 from the original Enemy Territory. The installer can copy them for you. You can also download them legally and for free from Splash Damage, the game's original developer.
-
-They go in the etmain folder inside the ET Legacy installation. Put them in one place only. The ET Legacy FAQ warns that having them both in the installation folder and in your Documents folder causes an error.
-
-### Bots
-
-On Windows, the ET Legacy installer puts Omni-Bot, the bot program, in the legacy folder for you, in a folder called omni-bot. If you host with bots and none arrive, Omni-Bot is missing: install ET Legacy again with its own installer. Bots need Omni-Bot 0.91 or newer.
-
-## Installing the accessibility mode on Windows
-
-The mode is one file, zzz\_accessibility.pk3. Both of you put the same file in the same folder.
-
-### Check the version first
-
-Look in the legacy folder of your ET Legacy installation, C:\\Program Files\\ETLegacy\\legacy. There is a file whose name starts with legacy\_v and ends with .pk3. Its version number must match the one the mode's release says it was built for. If it does not, install the right version of ET Legacy first.
-
-### Putting the file in place
-
-1. From the mode's release page, download the zip whose name ends in windows.zip.
-2. Unzip it anywhere. It makes one folder.
-3. Copy zzz\_accessibility.pk3 from that folder into C:\\Program Files\\ETLegacy\\legacy, next to the legacy\_v file. Windows may ask for administrator permission, because this is inside Program Files.
-4. Do not rename the file. Its name is what makes the game load it.
-
-### NVDA
-
-If you use NVDA, copy one more file. In the unzipped folder there is a folder called nvda. Copy nvdaControllerClient.dll from nvda\\x64 for 64-bit ET Legacy, or from nvda\\x86 for 32-bit ET Legacy. Put it next to ETLegacy.exe in C:\\Program Files\\ETLegacy.
-
-Without this file, or with NVDA closed, the mode uses the speech built into Windows, which needs nothing installed.
-
-### The settings file
-
-The zip also has a file called autoexec.cfg. You can skip it: the mode sets its keys, F5, F6 and F8, by itself. If you want a join key, as explained in the joining section, copy it to your Documents folder, into Documents\\ETLegacy\\legacy.
-
-This is a different folder from where the mode goes. The mode goes where the game is installed. The settings file goes in Documents, where ET Legacy keeps your settings. Both are called legacy, but they are not the same place.
-
-If an autoexec.cfg is already there, do not overwrite it. Open both in Notepad and paste the new lines onto the end of yours.
-
-### Updates on Windows
-
-When the mode updates itself, it puts the new file in Documents\\ETLegacy\\legacy, which the game reads first. If you later install a version by hand, put it in that same Documents folder, or delete the copy there. A copy in Documents wins over the one in Program Files.
-
-### How the mode works when you play together
+### Why the mode keeps speaking on your own server
 
 When the host uses the setting Friends join with the plain game, explained in the hosting section, the server does not check anybody's game files. Each of you keeps your own copy of the mode switched on, and both of you hear the game speak.
 
-Many public servers do check files, and on those the game quietly loads its own files instead of the mode, so the speech stops. On your own server, with the setting above, that does not happen.
+Many public servers do check files, and on those the game quietly loads its own files instead of the mode, so the speech stops. On your own server, with that setting, it does not happen.
 
 ## One-time setup: ZeroTier
 
@@ -223,7 +170,7 @@ If ET Legacy is installed somewhere else, change the path to match. The quotes a
 This turns one key into a join button. You set it up once in Notepad.
 
 1. Open File Explorer, go to Documents, then ETLegacy, then legacy.
-2. Open autoexec.cfg in Notepad. If it is not there, copy it from the mode's zip first, as explained in the installation section.
+2. Open autoexec.cfg in Notepad. If it is not there, copy autoexec.cfg from the mode's Windows zip into that folder first.
 3. At the end of the file, add a new line like this, with the host's ZeroTier address:
 
 `bind F10 "connect 10.147.17.5"`
@@ -311,6 +258,6 @@ If both computers are on the same home network, you do not need ZeroTier. The LA
 
 The instructions for the accessibility mode come from its README and install guide in the [accessibility mode's release repository](https://github.com/alexzgeorgian/Wolfenstein-Enemy-territory-accessibility-releases).
 
-The ET Legacy version, downloads and safety note come from the [ET Legacy download page](https://www.etlegacy.com/download). The notes on the original game files and signed Windows installers come from the [ET Legacy FAQ](https://github.com/etlegacy/etlegacy/wiki/FAQ) and the [ET Legacy repository](https://github.com/etlegacy/etlegacy).
+Installing ET Legacy and the mode is covered by the README there. ET Legacy itself is downloaded from the [ET Legacy download page](https://www.etlegacy.com/download). For help with ET Legacy itself, see the [ET Legacy FAQ](https://github.com/etlegacy/etlegacy/wiki/FAQ) and the [ET Legacy repository](https://github.com/etlegacy/etlegacy).
 
 The ZeroTier and Windows firewall steps are general instructions, not taken from these pages. Names of buttons may differ slightly from what you hear.

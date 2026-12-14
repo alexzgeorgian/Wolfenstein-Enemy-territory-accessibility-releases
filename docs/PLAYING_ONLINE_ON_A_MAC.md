@@ -12,48 +12,19 @@ The guide is split into one-time setup, which you do once, and the game night st
 
 ## Before you start
 
-You both need three things on your Macs before the first game.
+Both of you install ET Legacy and the accessibility mode first, as the README explains under Install on a Mac. The full install guide, INSTALL.md, is in the Mac zip. This guide starts where those end.
 
-1. The same version of ET Legacy. The accessibility mode only works with the ET Legacy version it was built for. Its download page currently says ET Legacy 2.86.2, and each release of the mode says which version it needs.
-2. The original game files, pak0, pak1 and pak2. Starting ET Legacy once makes its folders and can fetch them.
-3. The same release of the accessibility mode, for example 1.4.4.17. The mode checks for updates each time the game starts. When it offers a new version, it is best if you both take it, so you stay on the same release.
+To play together, you need the same version of ET Legacy and the same release of the mode. The mode checks for updates each time the game starts. When it offers a new version, it is best if you both take it.
 
-You also need an internet connection on both Macs, and about ten minutes for the one-time setup.
+Bots are optional. If you want them, the host follows the steps under Step three: bots in INSTALL.md.
 
-If you want bots in your games, the host also needs Omni-bot, because the Mac version of ET Legacy comes without bot support. The mode's own guide, INSTALL.md in the Mac zip, has the steps under Step three: bots. Bots are optional. Two friends can play without them.
+You also need an internet connection on both Macs, and about ten minutes for the one-time setup below.
 
-## Installing ET Legacy on a Mac
+### Why the mode keeps speaking on your own server
 
-The accessibility mode needs ET Legacy 2.86.2. It is the current stable release, called Taking Fire, published on 11 October 2026. Do this on both Macs.
+When the host uses the setting Friends join with the plain game, explained in the hosting section, the server does not check anybody's game files. Each of you keeps your own copy of the mode switched on, and both of you hear the game speak.
 
-### Downloading the game
-
-1. In Safari, go to etlegacy.com and open the Download page.
-2. Under macOS, choose the installer, the file named etlegacy-v2.86.2.dmg. It is about 48 megabytes. There is also a tar.gz archive, but the installer is simpler.
-3. The same download works on Apple Silicon Macs and on Intel Macs.
-4. Open the downloaded dmg file and drag ET Legacy into your Applications folder.
-
-The download page lists no minimum macOS version.
-
-### If the Mac will not open the game
-
-The ET Legacy download page says nothing about Gatekeeper or app signing. If macOS refuses to open the app, or the game hangs on its first start, use the two xattr lines in the installation section of this guide. They come from the accessibility mode's own instructions and clear the Mac's hold on files downloaded from the web.
-
-### The original game files
-
-ET Legacy needs three files from the original Enemy Territory: pak0.pk3, pak1.pk3 and pak2.pk3. The ET Legacy installer can copy them for you. You can also download them legally and for free from Splash Damage, the game's original developer.
-
-They go in the etmain folder of the ET Legacy installation itself. Put them in one place only. The ET Legacy FAQ warns that having them both in the installation folder and in your own Library folder causes an error.
-
-Strictly, ET Legacy's own mod only needs pak0.pk3, but other mods may need all three, so it is simplest to have all three.
-
-### Bots
-
-If you want bots, they need Omni-Bot version 0.91 or newer. The accessibility mode's guide says the Mac version of ET Legacy comes without bot support, and explains how to add Omni-Bot in its section Step three: bots.
-
-### A safety note from ET Legacy
-
-The ET Legacy download page warns that mods downloaded from game servers may not be secure. That is one more good reason for the player to keep Get Missing Files set to Disabled, as explained in the joining section.
+Many public servers do check files, and on those the game quietly loads its own files instead of the mode, so the speech stops. On your own server, with that setting, it does not happen.
 
 ## One-time setup: ZeroTier
 
@@ -126,36 +97,6 @@ The firewall matters most on the host's Mac, because the host receives the incom
 The first time you host a game, macOS may ask whether ET Legacy should accept incoming network connections. Choose Allow. If you choose Deny by mistake, go back to the Firewall options above and change it to Allow.
 
 If you use a separate security app, such as an antivirus with its own firewall, it may also need to allow ET Legacy.
-
-## Installing the accessibility mode on both Macs
-
-The accessibility mode is one file, zzz\_accessibility.pk3. You both put the same file in the same folder. Nothing special is needed when starting the game.
-
-### Putting the file in place
-
-1. Download the zip whose name ends in mac.zip from the release page, and open it. The Mac unzips it into a folder.
-2. In Finder, choose Go, then Go to Folder. The shortcut is Command Shift G.
-3. Type this path and press Return:
-
-`~/Library/Application Support/etlegacy/legacy`
-
-4. Copy zzz\_accessibility.pk3 from the unzipped folder into that folder.
-5. Do not rename the file. Its name is what makes the game load it.
-6. Start ET Legacy. With VoiceOver on, the game speaks through VoiceOver.
-
-### If ET Legacy hangs on the Mac
-
-If ET Legacy stops answering when it starts, the Mac may be holding back files that came from the web. Quit the game, open Terminal, and run these two lines one at a time. Then start the game again.
-
-`xattr -cr /Applications/ET*Legacy*.app`
-
-`xattr -cr "$HOME/Library/Application Support/etlegacy/legacy"`
-
-### How the mode works when you play together
-
-When the host uses the setting Friends join with the plain game, explained in the hosting section, the server does not check anybody's game files. That means each of you keeps your own copy of the mode switched on, and both of you hear the game speak.
-
-This is also why many public servers switch the mode off. They check that every player's files match the server's, and then the game quietly loads its own files instead of the mode. On your own server, with the setting above, that does not happen.
 
 ## Hosting the server
 
@@ -305,7 +246,7 @@ The server is checking files, so the player's game switched to its plain files. 
 
 ### ET Legacy hangs when it starts
 
-Run the two xattr lines from the installation section, then start the game again.
+Run the two xattr lines in the README, under If ET Legacy stops answering on a Mac, then start the game again.
 
 ### You are in the same house
 
@@ -332,6 +273,6 @@ Once the one-time setup is done, this is all you repeat each time.
 
 The instructions for the accessibility mode come from its own README and its install guide, INSTALL.md, in the [accessibility mode's release repository](https://github.com/alexzgeorgian/Wolfenstein-Enemy-territory-accessibility-releases).
 
-The ET Legacy version, downloads and safety note come from the [ET Legacy download page](https://www.etlegacy.com/download). The notes on the original game files come from the [ET Legacy FAQ](https://github.com/etlegacy/etlegacy/wiki/FAQ).
+Installing ET Legacy and the mode is covered by the README there. ET Legacy itself is downloaded from the [ET Legacy download page](https://www.etlegacy.com/download). For help with ET Legacy itself, see the [ET Legacy FAQ](https://github.com/etlegacy/etlegacy/wiki/FAQ).
 
 The ZeroTier and Mac firewall steps are general instructions, not taken from these pages. The names of buttons may differ slightly from what you hear.
