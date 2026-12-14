@@ -137,8 +137,9 @@ guide for your computer:
 - **On a Mac:** [docs/PLAYING_ONLINE_ON_A_MAC.md](docs/PLAYING_ONLINE_ON_A_MAC.md)
 - **On Windows:** [docs/PLAYING_ONLINE_ON_WINDOWS.md](docs/PLAYING_ONLINE_ON_WINDOWS.md)
 
-Each covers installing ET: Legacy, setting up ZeroTier, hosting,
-joining, and what to do when it does not connect. A Mac player and a
+Install the game and the mode first, as above. Each guide then covers
+setting up ZeroTier, the firewall, hosting, joining, and what to do
+when it does not connect. A Mac player and a
 Windows player can play together, each following their own guide.
 
 ## Help and feedback
